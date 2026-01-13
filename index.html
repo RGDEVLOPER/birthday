@@ -1,0 +1,417 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>🎉 Birthday Surprise — Suspense till Midnight</title>
+  <style>
+    :root {
+      --bg1: #ff9a9e;
+      --bg2: #fad0c4;
+      --bg3: #fbc2eb;
+      --bg4: #a18cd1;
+      --accent: #ff7ac6;
+      --accent2: #ffd166;
+      --text: #2b2d42;
+      --light: #ffffff;
+    }
+
+    /* Fun animated gradient background */
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: linear-gradient(135deg, var(--bg1), var(--bg2), var(--bg3), var(--bg4));
+      background-size: 300% 300%;
+      animation: gradientShift 12s ease infinite;
+      overflow: hidden; /* For confetti & emoji */
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Centered card */
+    .card {
+      position: relative;
+      max-width: 720px;
+      margin: 8vh auto;
+      padding: 2rem 1.5rem;
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.28);
+      box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      text-align: center;
+    }
+
+    .tiny-blink {
+      font-size: 0.95rem;
+      letter-spacing: 0.4px;
+      color: #5c5470;
+      animation: blink 1.2s steps(2, start) infinite;
+    }
+    @keyframes blink { 50% { opacity: 0; } }
+
+    .countdown {
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      font-weight: 800;
+      margin: 0.6rem 0 1rem;
+      color: #1f1f1f;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.08);
+    }
+
+    .msg {
+      min-height: 3.25rem;
+      font-size: clamp(1rem, 3.2vw, 1.3rem);
+      color: #3b3b3b;
+    }
+
+    /* Cute badge pills */
+    .pill {
+      display: inline-block;
+      margin: 0.25rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      background: rgba(255,255,255,0.65);
+      box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+    }
+
+    /* Typewriter line */
+    .typewriter {
+      display: inline-block;
+      overflow: hidden;          /* Ensures the content is not revealed until the animation */
+      border-right: 2px solid rgba(0,0,0,0.35); /* Cursor */
+      white-space: nowrap;        /* Keeps the content on a single line */
+      letter-spacing: 0.02em;
+      animation: typing 2.8s steps(30, end), cursorBlink 0.8s step-end infinite;
+      max-width: 100%;
+    }
+    @keyframes typing { from { width: 0 } to { width: 100% } }
+    @keyframes cursorBlink { 50% { border-color: transparent; } }
+
+    /* Celebration styles */
+    .hidden { display: none; }
+
+    .celebrate h1 {
+      font-size: clamp(2.2rem, 8vw, 5rem);
+      margin: 0.4rem 0 0.6rem;
+      font-weight: 900;
+      background: linear-gradient(90deg, #ff6b6b, #feca57, #48dbfb, #5f27cd, #ff9ff3);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 4px 22px rgba(0,0,0,0.18);
+      animation: popIn 900ms ease, happyBounce 2.5s ease-in-out infinite;
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.8); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes happyBounce {
+      0%,100% { transform: translateY(0); }
+      50%     { transform: translateY(-8px); }
+    }
+
+    .cake {
+      font-size: clamp(3rem, 10vw, 7rem);
+      filter: drop-shadow(0 10px 18px rgba(0,0,0,0.2));
+      animation: cakeDance 2.4s ease-in-out infinite;
+    }
+    @keyframes cakeDance {
+      0%   { transform: translateY(0) rotate(0deg); }
+      25%  { transform: translateY(-6px) rotate(-3deg); }
+      50%  { transform: translateY(0) rotate(0deg); }
+      75%  { transform: translateY(-6px) rotate(3deg); }
+      100% { transform: translateY(0) rotate(0deg); }
+    }
+
+    .subline {
+      font-size: clamp(1rem, 3.4vw, 1.6rem);
+      color: rgba(0,0,0,0.75);
+    }
+
+    /* Buttons */
+    .btns { margin-top: 1rem; }
+    .btn {
+      border: none;
+      cursor: pointer;
+      padding: 0.7rem 1rem;
+      margin: 0.35rem;
+      border-radius: 14px;
+      font-weight: 700;
+      color: #1e1e1e;
+      background: linear-gradient(180deg, #fff, #f1f1f1);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+      transition: transform 120ms ease, box-shadow 200ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); box-shadow: 0 14px 28px rgba(0,0,0,0.15); }
+
+    /* Confetti canvas covers screen */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    /* Emoji rain container */
+    .emoji-rain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 6;
+    }
+    .emoji {
+      position: absolute;
+      font-size: clamp(1.5rem, 5vw, 2.8rem);
+      animation: fall linear infinite;
+      will-change: transform, opacity;
+    }
+    @keyframes fall {
+      0%   { transform: translateY(-20vh) rotate(0deg); opacity: 0; }
+      10%  { opacity: 1; }
+      100% { transform: translateY(120vh) rotate(360deg); opacity: 0; }
+    }
+
+    /* Footer note */
+    footer { text-align: center; font-size: 0.85rem; color: rgba(0,0,0,0.7); padding-bottom: 12px; }
+  </style>
+</head>
+<body>
+  <!-- Confetti & Emoji layers -->
+  <canvas id="confettiCanvas"></canvas>
+  <div class="emoji-rain" id="emojiRain"></div>
+
+  <!-- Suspense Card -->
+  <section class="card" id="suspenseCard">
+    <div class="tiny-blink">⏳ Suspense mode… stick around! ✨</div>
+    <h2 class="countdown" id="countdown">Calculating time to midnight…</h2>
+    <div class="msg">
+      <span class="typewriter" id="twMsg">Bas 5 minute bache hai… suspense 😏</span>
+    </div>
+    <div style="margin-top:0.6rem">
+      <span class="pill">💖 Cute vibes</span>
+      <span class="pill">🎈 Little surprises</span>
+      <span class="pill">✨ Sparkly animations</span>
+    </div>
+    <div class="btns">
+      <button class="btn" id="toggleRain">🌧️ Emoji Rain</button>
+      <button class="btn" id="partyNow">🎉 Try a mini preview</button>
+    </div>
+  </section>
+
+  <!-- Celebration Card -->
+  <section class="card celebrate hidden" id="celebrateCard">
+    <div class="cake">🎂</div>
+    <h1>HAPPY BIRTHDAY!</h1>
+    <p class="subline">Wishing you endless smiles, sparkle, and sweet surprises 💫💛</p>
+    <div class="btns">
+      <button class="btn" id="moreConfetti">💥 More confetti</button>
+      <button class="btn" id="stopRain">🛑 Stop emoji rain</button>
+    </div>
+  </section>
+
+  <footer>Just open this file in your browser. Local time detected. The big surprise appears at exactly midnight! 🌙</footer>
+
+  <script>
+    // --- Utility: time until next local midnight ---
+    function msUntilNextMidnight() {
+      const now = new Date();
+      const midnight = new Date(now);
+      midnight.setHours(24, 0, 0, 0); // next midnight local
+      return midnight - now;
+    }
+
+    function formatCountdown(ms) {
+      const totalSec = Math.max(0, Math.floor(ms / 1000));
+      const hh = String(Math.floor(totalSec / 3600)).padStart(2, '0');
+      const mm = String(Math.floor((totalSec % 3600) / 60)).padStart(2, '0');
+      const ss = String(totalSec % 60).padStart(2, '0');
+      return `${hh}:${mm}:${ss}`;
+    }
+
+    // --- Suspense rotating messages ---
+    const messages = [
+      'Bas 5 minute bache hai… suspense 😏',
+      'Shhh… magic loading ✨',
+      'Midnight ka jadoo aa raha hai 🌙',
+      'Stay put! Surprise incoming 🎁',
+      'Cutest party preparing… 🎈',
+      'Ready for confetti? 🎉',
+      'Cake warm-up: 3…2…1… 🎂',
+      'Patience level: legend 🧠💖'
+    ];
+    let msgIndex = 0;
+
+    function rotateMessage() {
+      const el = document.getElementById('twMsg');
+      el.classList.remove('typewriter');
+      // Force reflow to restart animation
+      void el.offsetWidth;
+      el.textContent = messages[msgIndex % messages.length];
+      el.classList.add('typewriter');
+      msgIndex++;
+    }
+
+    // --- Confetti ---
+    const confettiCanvas = document.getElementById('confettiCanvas');
+    const ctx = confettiCanvas.getContext('2d');
+
+    function resizeCanvas() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    const colors = ['#ff6b6b','#ffd166','#06d6a0','#118ab2','#9b5de5','#f15bb5','#fee440'];
+    let confettiPieces = [];
+
+    function spawnConfetti(count = 240, burst = false) {
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = burst ? (Math.random() * 5 + 2) : (Math.random() * 2 + 1);
+        confettiPieces.push({
+          x: Math.random() * confettiCanvas.width,
+          y: burst ? confettiCanvas.height/2 : -10,
+          vx: Math.cos(angle) * speed * (burst ? 1.4 : 0.4),
+          vy: (burst ? Math.sin(angle) * speed : Math.random() * 2 + 1),
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random()*colors.length)],
+          life: Math.random() * 240 + 200,
+          shape: Math.random() < 0.5 ? 'rect' : 'circle',
+          tilt: Math.random() * 360,
+          tiltSpeed: (Math.random() - 0.5) * 6,
+        });
+      }
+    }
+
+    function drawConfetti() {
+      ctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx + Math.sin(p.tilt * Math.PI/180) * 0.6;
+        p.y += p.vy;
+        p.tilt += p.tiltSpeed;
+        p.life -= 1;
+        ctx.globalAlpha = Math.max(0, Math.min(1, p.life/300));
+        ctx.fillStyle = p.color;
+        ctx.beginPath();
+        if (p.shape === 'rect') {
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.tilt * Math.PI/180);
+          ctx.fillRect(-p.size/2, -p.size/4, p.size, p.size/2);
+          ctx.restore();
+        } else {
+          ctx.arc(p.x, p.y, p.size/2, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      });
+      // Remove dead pieces
+      confettiPieces = confettiPieces.filter(p => p.life > 0 && p.y < confettiCanvas.height + 20);
+      requestAnimationFrame(drawConfetti);
+    }
+    requestAnimationFrame(drawConfetti);
+
+    // --- Emoji rain ---
+    const rainContainer = document.getElementById('emojiRain');
+    const rainEmojis = ['🎉','🎈','🎊','✨','💖','🥳','🎂','🌟','🎀'];
+    let rainInterval = null;
+
+    function startEmojiRain() {
+      if (rainInterval) return; // already raining
+      rainInterval = setInterval(() => {
+        const emoji = document.createElement('span');
+        emoji.className = 'emoji';
+        emoji.textContent = rainEmojis[Math.floor(Math.random()*rainEmojis.length)];
+        const startX = Math.random() * window.innerWidth;
+        const duration = Math.random() * 3 + 3; // 3-6s
+        const delay = Math.random() * 0.8;      // slight delay
+        emoji.style.left = `${startX}px`;
+        emoji.style.animationDuration = `${duration}s`;
+        emoji.style.animationDelay = `${delay}s`;
+        rainContainer.appendChild(emoji);
+        setTimeout(() => { emoji.remove(); }, (duration + delay) * 1000 + 100);
+      }, 140);
+    }
+
+    function stopEmojiRain() {
+      if (rainInterval) {
+        clearInterval(rainInterval);
+        rainInterval = null;
+      }
+    }
+
+    // --- Midnight trigger ---
+    let midnightTimer = null;
+
+    function scheduleMidnightTrigger() {
+      const ms = msUntilNextMidnight();
+      if (midnightTimer) clearTimeout(midnightTimer);
+      midnightTimer = setTimeout(showCelebration, ms);
+    }
+
+    function immediateIfAfterMidnight() {
+      const now = new Date();
+      if (now.getHours() === 0) {
+        // Any time between 00:00 and 00:59 -> show celebration
+        showCelebration();
+        return true;
+      }
+      return false;
+    }
+
+    function showCelebration() {
+      // Switch cards
+      document.getElementById('suspenseCard').classList.add('hidden');
+      document.getElementById('celebrateCard').classList.remove('hidden');
+      // Big confetti blast + gentle fall
+      spawnConfetti(220, true);
+      setTimeout(() => spawnConfetti(260, false), 600);
+      setTimeout(() => spawnConfetti(260, false), 1600);
+      // Start emoji rain automatically for some time
+      startEmojiRain();
+      setTimeout(stopEmojiRain, 18000);
+    }
+
+    // --- Live countdown ---
+    function updateCountdown() {
+      const ms = msUntilNextMidnight();
+      document.getElementById('countdown').textContent = `Midnight in ${formatCountdown(ms)} ⏰`;
+      // Add playful specific message near last minutes
+      if (ms < 5 * 60 * 1000 && ms > 0) {
+        // force specific suspense line more frequently
+        messages[0] = 'Bas 5 minute bache hai… suspense 😏';
+      }
+    }
+
+    // --- Wire buttons ---
+    document.getElementById('toggleRain').addEventListener('click', () => {
+      if (rainInterval) { stopEmojiRain(); }
+      else { startEmojiRain(); }
+    });
+    document.getElementById('partyNow').addEventListener('click', () => {
+      spawnConfetti(140, true);
+    });
+    document.getElementById('moreConfetti').addEventListener('click', () => {
+      spawnConfetti(300, true);
+    });
+    document.getElementById('stopRain').addEventListener('click', stopEmojiRain);
+
+    // --- Init ---
+    rotateMessage();
+    setInterval(rotateMessage, 3200);
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    if (!immediateIfAfterMidnight()) {
+      scheduleMidnightTrigger();
+    }
+  </script>
+</body>
+</html>
